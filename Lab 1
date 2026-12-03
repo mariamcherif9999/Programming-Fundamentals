@@ -1,0 +1,80 @@
+
+# Tic Tac Toe Game
+
+board = [" ", " ", " ",
+         " ", " ", " ",
+         " ", " ", " "]
+
+
+# Display the game board
+def display_board():
+    print()
+    print(board[0] + " | " + board[1] + " | " + board[2])
+    print("--+---+--")
+    print(board[3] + " | " + board[4] + " | " + board[5])
+    print("--+---+--")
+    print(board[6] + " | " + board[7] + " | " + board[8])
+    print()
+
+
+# Player 1 uses X
+def player1():
+    while True:
+        position = int(input("Player 1 (X), choose a position (1-9): "))
+
+        if 1 <= position <= 9 and board[position - 1] == " ":
+            board[position - 1] = "X"
+            break
+        else:
+            print("Invalid position! Try again.")
+
+
+# Player 2 uses O
+def player2():
+    while True:
+        position = int(input("Player 2 (O), choose a position (1-9): "))
+
+        if 1 <= position <= 9 and board[position - 1] == " ":
+            board[position - 1] = "O"
+            break
+        else:
+            print("Invalid position! Try again.")
+
+
+# Check if someone wins
+def check_winner():
+    winning_positions = [
+        [0, 1, 2], [3, 4, 5], [6, 7, 8],
+        [0, 3, 6], [1, 4, 7], [2, 5, 8],
+        [0, 4, 8], [2, 4, 6]
+    ]
+
+    for a, b, c in winning_positions:
+        if board[a] == board[b] == board[c] != " ":
+            return board[a]
+
+    return None
+
+
+# Main game
+def main():
+    for turn in range(9):
+        display_board()
+
+        if turn % 2 == 0:
+            player1()
+        else:
+            player2()
+
+        winner = check_winner()
+
+        if winner:
+            display_board()
+            print(winner + " wins!")
+            return
+
+    display_board()
+    print("It's a draw!")
+
+
+main()
