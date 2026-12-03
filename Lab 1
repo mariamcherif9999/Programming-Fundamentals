@@ -46,8 +46,9 @@ def check_winner():
     winning_positions = [
         [0, 1, 2], [3, 4, 5], [6, 7, 8],
         [0, 3, 6], [1, 4, 7], [2, 5, 8],
-        [0, 4, 8], [2, 4, 6]
+        [0, 4, 8], [2, 4, 6], [4, 5, 6], [3, 5, 7]
     ]
+#Sophia - I added another way to win which are [4, 5, 6], [3, 5, 7]
 
     for a, b, c in winning_positions:
         if board[a] == board[b] == board[c] != " ":
@@ -57,6 +58,7 @@ def check_winner():
 
 
 # Main game
+
 def main():
     for turn in range(9):
         display_board()
